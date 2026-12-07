@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> تمرين عملي نتيجه الطالب </title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>التحقق من نتيجة الطالب</h2>
+    <!-- زر للترحيب -->
+    <button onclick="welcomeMessage()">اضغط للترحيب</button>
+    <br><br>
+    <input type="number" id="score" placeholder="ادخل الدرجة (من 100)">
+    <button onclick="checkGrade()">اعرف النتيجة</button>
+    <p id="result">النتيجة:</p>
+    <script> 
+        // دالة الترحيب
+        function welcomeMessage() {
+            alert("مرحباً بك في صفحة التحقق من نتيجة الطالب!");
+        }
+
+        // دالة التحقق من الدرجة
+        function checkGrade() {
+            let degree = Number(document.getElementById("score").value);
+
+            if (document.getElementById("score").value === "") {
+                document.getElementById("result").innerText = "من فضلك أدخل الدرجة";
+            }
+            else if (degree >= 50 && degree <= 100) {
+                document.getElementById("result").innerText = "النتيجة: ناجح";
+            }
+            else if (degree >= 0 && degree < 50) {
+                document.getElementById("result").innerText = "النتيجة: راسب";
+            }
+            else {
+                document.getElementById("result").innerText = "أدخل درجة صحيحة من 0 إلى 100";
+            }
+        }
+    </script>
+    <linkjs src="script.js"></linkjs>
+</body>
+</html>
